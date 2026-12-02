@@ -1,11 +1,11 @@
 [[language]]
 name = "python"
 # Install LSPs with `uv tool install`
-language-servers = [ "basedpyright", "ruff" ]
+language-servers = [ "ty", "ruff" ]
 auto-format = true
 
-[language-server.basedpyright]
-typeCheckingMode = "basic"
+# [language-server.basedpyright]
+# typeCheckingMode = "basic"
 
 [language-server.ruff]
 command = "ruff"
