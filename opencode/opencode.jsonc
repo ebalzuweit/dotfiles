@@ -1,0 +1,49 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    // Ask before accessing/working outside the current Location (shell cwd, read, edit).
+    { "action": "external_directory", "resource": "*", "effect": "ask" },
+
+    // Allow reading within the cwd/subdirectories (including dot-prefixed files),
+    // but blacklist .env files. Also overrides the default "ask" for .env files.
+    { "action": "read", "resource": "*", "effect": "allow" },
+    { "action": "read", "resource": "*.env", "effect": "deny" },
+    { "action": "read", "resource": "*.env.*", "effect": "deny" },
+    { "action": "read", "resource": ".env", "effect": "deny" },
+
+    // Ask before any web request.
+    { "action": "webfetch", "resource": "*", "effect": "ask" },
+    { "action": "websearch", "resource": "*", "effect": "ask" },
+
+    // Ask for every shell command by default.
+    { "action": "shell", "resource": "*", "effect": "ask" },
+
+    // Routine Git inspection is allowed.
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git diff *", "effect": "allow" },
+
+    // Git mutations that change local or remote state are blocked.
+    { "action": "shell", "resource": "git commit *", "effect": "deny" },
+    { "action": "shell", "resource": "git push *", "effect": "deny" },
+    { "action": "shell", "resource": "git pull *", "effect": "deny" },
+
+    // Block unsafe uses of git diff (external diff programs and writing output files).
+    { "action": "shell", "resource": "git diff *--ext-diff*", "effect": "deny" },
+    { "action": "shell", "resource": "git diff *--output*", "effect": "deny" },
+
+    // Block destructive/network-download shell commands. Denying "curl *" also blocks "curl ... | sh".
+    { "action": "shell", "resource": "sudo *", "effect": "deny" },
+    { "action": "shell", "resource": "rm *", "effect": "deny" },
+    { "action": "shell", "resource": "*/rm *", "effect": "deny" },
+    { "action": "shell", "resource": "chmod *", "effect": "deny" },
+    { "action": "shell", "resource": "curl *", "effect": "deny" },
+    { "action": "shell", "resource": "*/curl *", "effect": "deny" },
+    { "action": "shell", "resource": "wget *", "effect": "deny" },
+    { "action": "shell", "resource": "*/wget *", "effect": "deny" },
+
+    // Block common ways to dump environment variables or cat .env files via shell.
+    { "action": "shell", "resource": "env *", "effect": "deny" },
+    { "action": "shell", "resource": "printenv *", "effect": "deny" },
+    { "action": "shell", "resource": "cat *.env*", "effect": "deny" }
+  ]
+}
