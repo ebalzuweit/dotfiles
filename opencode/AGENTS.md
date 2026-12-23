@@ -6,3 +6,8 @@
 - If you need a blocked operation performed, ask the user to run it.
 - Do not run commands just to investigate permissions or work around tool failures.
 - Keep changes limited to what the user asked for.
+
+# Tool usage
+
+- Prefer dedicated tools over shell commands: the read tool instead of cat/head/tail/sed, the glob tool instead of find/ls, the grep tool instead of grep/rg. Use shell only when no dedicated tool fits (pipelines, git, builds, package managers).
+- Never read, print, or search inside .env files.

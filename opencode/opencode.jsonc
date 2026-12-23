@@ -21,15 +21,45 @@
     // Routine Git inspection is allowed.
     { "action": "shell", "resource": "git status *", "effect": "allow" },
     { "action": "shell", "resource": "git diff *", "effect": "allow" },
+    { "action": "shell", "resource": "git log *", "effect": "allow" },
+    { "action": "shell", "resource": "git show *", "effect": "allow" },
+    { "action": "shell", "resource": "git ls-files *", "effect": "allow" },
+
+    // Read-only commands with no built-in way to execute other programs.
+    { "action": "shell", "resource": "ls *", "effect": "allow" },
+    { "action": "shell", "resource": "cat *", "effect": "allow" },
+    { "action": "shell", "resource": "head *", "effect": "allow" },
+    { "action": "shell", "resource": "tail *", "effect": "allow" },
+    { "action": "shell", "resource": "wc *", "effect": "allow" },
+    { "action": "shell", "resource": "grep *", "effect": "allow" },
+    { "action": "shell", "resource": "rg *", "effect": "allow" },
+    { "action": "shell", "resource": "find *", "effect": "allow" },
+    { "action": "shell", "resource": "sort *", "effect": "allow" },
+    { "action": "shell", "resource": "uniq *", "effect": "allow" },
+    { "action": "shell", "resource": "cut *", "effect": "allow" },
+    { "action": "shell", "resource": "echo *", "effect": "allow" },
+    { "action": "shell", "resource": "which *", "effect": "allow" },
+    { "action": "shell", "resource": "readlink *", "effect": "allow" },
+    { "action": "shell", "resource": "du *", "effect": "allow" },
+    { "action": "shell", "resource": "strings *", "effect": "allow" },
+    { "action": "shell", "resource": "sha256sum *", "effect": "allow" },
 
     // Git mutations that change local or remote state are blocked.
     { "action": "shell", "resource": "git commit *", "effect": "deny" },
     { "action": "shell", "resource": "git push *", "effect": "deny" },
     { "action": "shell", "resource": "git pull *", "effect": "deny" },
 
-    // Block unsafe uses of git diff (external diff programs and writing output files).
-    { "action": "shell", "resource": "git diff *--ext-diff*", "effect": "deny" },
-    { "action": "shell", "resource": "git diff *--output*", "effect": "deny" },
+    // Block flags that turn allowed read-only commands into program execution or file writing.
+    // These denies must follow the allows (last match wins).
+    { "action": "shell", "resource": "git *--ext-diff*", "effect": "deny" },
+    { "action": "shell", "resource": "git *--output*", "effect": "deny" },
+    { "action": "shell", "resource": "sort *--compress-program*", "effect": "deny" },
+    { "action": "shell", "resource": "rg *--pre*", "effect": "deny" },
+    { "action": "shell", "resource": "find *-exec*", "effect": "deny" },
+    { "action": "shell", "resource": "find *-ok*", "effect": "deny" },
+    { "action": "shell", "resource": "find *-delete*", "effect": "deny" },
+    { "action": "shell", "resource": "find *-fls*", "effect": "deny" },
+    { "action": "shell", "resource": "find *-fprint*", "effect": "deny" },
 
     // Block destructive/network-download shell commands. Denying "curl *" also blocks "curl ... | sh".
     { "action": "shell", "resource": "sudo *", "effect": "deny" },
@@ -41,9 +71,9 @@
     { "action": "shell", "resource": "wget *", "effect": "deny" },
     { "action": "shell", "resource": "*/wget *", "effect": "deny" },
 
-    // Block common ways to dump environment variables or cat .env files via shell.
+    // Block common ways to dump environment variables or read .env files via shell.
     { "action": "shell", "resource": "env *", "effect": "deny" },
     { "action": "shell", "resource": "printenv *", "effect": "deny" },
-    { "action": "shell", "resource": "cat *.env*", "effect": "deny" }
+    { "action": "shell", "resource": "*.env*", "effect": "deny" }
   ]
 }
