@@ -51,6 +51,8 @@ function installDotfiles() {
   cp -R helix $HOME/.config/
   echo "  MangoHud"
   cp -R MangoHud $HOME/.config/
+  echo "  opencode"
+  cp -R opencode $HOME/.config/
   echo "  yazi"
   cp -R yazi $HOME/.config/
   echo "  zellij"
