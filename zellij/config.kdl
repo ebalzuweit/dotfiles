@@ -420,3 +420,4 @@ load_plugins {
 // Default: true
 // 
 // show_release_notes false
+on_quit "quit"

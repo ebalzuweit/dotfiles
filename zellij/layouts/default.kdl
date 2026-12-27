@@ -12,8 +12,6 @@ layout {
                 border_format   "#[fg=magenta]{char}"
                 border_position "bottom"
 
-                hide_frame_for_single_pane "true"
-
                 mode_normal  "#[bg=red]    "
                 mode_locked  "#[bg=blue]    "
                 mode_tmux    "#[bg=cyan]    "
